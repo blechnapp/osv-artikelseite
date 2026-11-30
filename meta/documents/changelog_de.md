@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.3.15 (30.11.2026)
+- Handy: Liefertermin steht direkt unter der Verfügbarkeit („Vorbestellung“). Seit 0.3.0 rutschte die Zeile ans Ende der Kaufbox in den MwSt-Hinweis. Ohne Liefertermin bleibt die Zeile 0 px hoch, Rechner und Tablet unverändert.
+
 ## 0.3.14 (11.11.2026)
 - Handy: Kaufleiste verschwindet, solange die Warenkorbvorschau offen ist. Sie lag seit 0.3.9 über den Knöpfen „Warenkorb“ und „Kasse“ der Vorschau (Tipp auf das Warenkorb-Symbol oben), man kam von dort nicht zur Kasse.
 

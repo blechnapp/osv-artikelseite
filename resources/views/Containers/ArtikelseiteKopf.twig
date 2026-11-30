@@ -363,6 +363,11 @@ html.osva-eigen .widget-item-list:not(.osva-bleibt) { display: none !important; 
   .single .widget-sticky .widget-code:not(.vat) #osv-badge { font-size: 12.5px !important; padding: 3px 8px !important; border-radius: 4px; }
   .single .widget-sticky > .widget-inner > .widget-availability { order: 5 !important; margin: 8px 0 14px !important; }
   .single .widget-sticky .widget-availability .availability { font-size: 14px !important; }
+  /* (0.3.15) Liefertermin direkt unter der Verfügbarkeit statt hinter dem MwSt-Hinweis; leere Zeile bleibt 0 px hoch */
+  .single .widget-sticky > .widget-inner > .av-date { order: 6 !important; margin: 0 !important; }
+  .single .widget-sticky > .widget-inner > .av-date h4 { margin: 0 !important; }
+  .single .widget-sticky > .widget-inner:has(> .av-date span:not(:empty)) > .widget-availability { margin-bottom: 6px !important; }
+  .single .widget-sticky > .widget-inner > .av-date:has(span:not(:empty)) { margin-bottom: 14px !important; }
   .single .widget-sticky > .widget-inner > .widget-attribute { order: 6 !important; border-top: 1px solid #ece5da !important; padding-top: 12px !important; margin-bottom: 4px !important; }
   .single .widget-sticky .osva-v-mehr { display: none !important; }
   /* Platz für Ausführungen und Spar-Hinweis vorher freihalten, sonst springt der Warenkorb beim Laden (gemessen 03.11.) */
