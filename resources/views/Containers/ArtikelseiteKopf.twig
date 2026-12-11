@@ -248,6 +248,8 @@ html.osva-eigen .widget-item-list:not(.osva-bleibt) { display: none !important; 
 .single .widget-sticky > .widget-inner > .title-outer ~ .widget-text:not(.widget-warning):not(.av-date):not(.articlenumber):not(.producertag) { order: 2; margin: -2px 0 10px !important; }
 .single .widget-sticky > .widget-inner > .title-outer ~ .widget-text:not(.widget-warning):not(.av-date):not(.articlenumber):not(.producertag) .widget-inner { padding: 0 !important; }
 .single .widget-sticky > .widget-inner > .title-outer ~ .widget-text:not(.widget-warning):not(.av-date):not(.articlenumber):not(.producertag) p { margin: 0 !important; font-size: 14.5px !important; color: #4a4a4a !important; }
+/* Zeile unter dem Namen erst zeigen, wenn das Skript entschieden hat (Bögen: „Breite · Höhe“ statt „Höhe“, 0.3.17). Platz bleibt reserviert, nichts springt; Text nur unsichtbar bis html.osva-bh */
+html:not(.osva-bh) .single .widget-sticky > .widget-inner > .title-outer ~ .widget-text:not(.widget-warning):not(.av-date):not(.articlenumber):not(.producertag) p { color: transparent !important; }
 
 /* Wunschliste → Versandkostenfrei: PayPal setzt dazwischen seinen Ratenhinweis (iframe, bei kleinen Preisen 21 px leer).
    Er rückt hinter „Versandkostenfrei“, die Wunschliste steht damit direkt darüber */

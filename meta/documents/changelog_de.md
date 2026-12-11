@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.3.17 (11.12.2026)
+- Zeile unter dem Namen ist beim Laden unsichtbar, bis das Skript entschieden hat; bei Bögen blitzte sonst kurz „Höhe: 43 cm“ auf, bevor „Breite 42 cm · Höhe 43 cm“ kam (Kay, Set 83). Platz bleibt reserviert, nichts springt.
+
 ## 0.3.16 (11.12.2026)
 - Bögen: unter dem Namen steht „Breite 42 cm · Höhe 21 cm“ statt „Höhe: 21 cm“ (Werte aus den Eigenschaften 245 und 246, wechseln mit der Ausführung). Gilt nur für Artikel in den Kategorien aus der neuen Einstellung „Kategorien … Breite · Höhe“ (vorbelegt 217 Schwibbogen, 203 Beleuchtung Ostern); alle anderen Artikel unverändert. Kay 11.12.2026.
 

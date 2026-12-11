@@ -787,6 +787,7 @@
   abschnitte();
   if (aktuell && start) masse[aktuell] = masseAus(start);
   breiteHoehe(start);
+  document.documentElement.classList.add("osva-bh");   // Zeile unter dem Namen sichtbar schalten (CSS im Kopf hält sie bis hierher unsichtbar)
   window.__osvaDaten = daten;
   zeigen(aktuell, start);
 })();
