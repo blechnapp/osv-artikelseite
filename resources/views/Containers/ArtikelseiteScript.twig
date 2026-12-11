@@ -4,6 +4,8 @@
  * Variantenwechsel über das Ceres-Ereignis onVariationChanged. */
 (function () {
   var C = {{ einstellungJson|raw }};
+  // Sicherheitsnetz (0.3.18): Zeile unter dem Namen spätestens nach 1,5 s freigeben, auch wenn dieses Skript weiter unten abbricht oder früh aussteigt
+  setTimeout(function () { document.documentElement.classList.add("osva-bh"); }, 1500);
   var korb = document.querySelector(".widget-add-to-basket");
   if (!korb || !document.querySelector(".widget-item-image")) return;
 

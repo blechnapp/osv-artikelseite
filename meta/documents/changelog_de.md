@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.3.18 (11.12.2026)
+- Sicherheitsnetz zu 0.3.17: Die Zeile unter dem Namen wird spätestens nach 1,5 s freigegeben, auch wenn das Skript vorher abbricht. Sie kann damit nie dauerhaft fehlen.
+
 ## 0.3.17 (11.12.2026)
 - Zeile unter dem Namen ist beim Laden unsichtbar, bis das Skript entschieden hat; bei Bögen blitzte sonst kurz „Höhe: 43 cm“ auf, bevor „Breite 42 cm · Höhe 43 cm“ kam (Kay, Set 83). Platz bleibt reserviert, nichts springt.
 
