@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.3.19 (11.12.2026)
+- Freigabe der Zeile unter dem Namen zusätzlich im Kopf-Container (eigenes kleines Skript, 1,5 s). Im Live-Set 72 kam am 11.12. das neue CSS an, das Artikelseiten-Skript blieb aber alt, die Zeile war auf allen Artikelseiten unsichtbar.
+
 ## 0.3.18 (11.12.2026)
 - Sicherheitsnetz zu 0.3.17: Die Zeile unter dem Namen wird spätestens nach 1,5 s freigegeben, auch wenn das Skript vorher abbricht. Sie kann damit nie dauerhaft fehlen.
 
