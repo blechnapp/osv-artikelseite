@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.3.16 (11.12.2026)
+- Bögen: unter dem Namen steht „Breite 42 cm · Höhe 21 cm“ statt „Höhe: 21 cm“ (Werte aus den Eigenschaften 245 und 246, wechseln mit der Ausführung). Gilt nur für Artikel in den Kategorien aus der neuen Einstellung „Kategorien … Breite · Höhe“ (vorbelegt 217 Schwibbogen, 203 Beleuchtung Ostern); alle anderen Artikel unverändert. Kay 11.12.2026.
+
 ## 0.3.15 (30.11.2026)
 - Handy: Liefertermin steht direkt unter der Verfügbarkeit („Vorbestellung“). Seit 0.3.0 rutschte die Zeile ans Ende der Kaufbox in den MwSt-Hinweis. Ohne Liefertermin bleibt die Zeile 0 px hoch, Rechner und Tablet unverändert.
 

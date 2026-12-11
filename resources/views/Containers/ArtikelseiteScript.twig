@@ -233,7 +233,37 @@
         if (p && (p.id === 244 || p.id === 245 || p.id === 246 || p.id === 85) && v !== null && v !== undefined && String(v).trim() !== "") w[p.id] = String(v).trim().replace(".", ",");
       });
     });
-    return { m: (w[244] && w[245] && w[246]) ? w[244] + " × " + w[245] + " × " + w[246] + " cm" : "", g: w[85] ? w[85] + " g" : "" };
+    return { m: (w[244] && w[245] && w[246]) ? w[244] + " × " + w[245] + " × " + w[246] + " cm" : "", g: w[85] ? w[85] + " g" : "", b: w[245] || "", h: w[246] || "" };
+  }
+  /* ---------- Bögen: „Breite 42 cm · Höhe 21 cm“ statt „Höhe: 21 cm“ (Kay 11.12.2026), nur in den Kategorien aus der Einstellung ---------- */
+  var bhKat = String(C.bhKat || "").split(",").map(function (t) { return parseInt(t, 10); }).filter(function (n) { return n > 0; });
+  var bogenArtikel = null;   // null = noch nicht geprüft
+  function istBogen(d) {
+    if (bogenArtikel !== null) return bogenArtikel;
+    var k = (d && d.defaultCategories) || (start && start.defaultCategories) || [];
+    if (!k.length && !d && !start) return false;   // noch keine Daten: später erneut prüfen
+    bogenArtikel = k.some(function (c) { return bhKat.indexOf(parseInt(c && c.id, 10)) >= 0; });
+    return bogenArtikel;
+  }
+  function zahl(t) { return String(t).replace(/,0+$/, "").replace(/(,\d*?)0+$/, "$1"); }
+  var bhStand = "";
+  function breiteHoehe(d) {
+    if (!bhKat.length || !istBogen(d)) return;
+    var mg = masse[aktuell];
+    if (!mg || !mg.b || !mg.h) return;
+    var box = document.querySelector(".single .widget-sticky > .widget-inner");
+    if (!box) return;
+    var zeile = null;
+    [].forEach.call(box.children, function (e) {
+      if (!zeile && e.classList.contains("widget-text") && /^(Höhe|Breite)\b/.test((e.textContent || "").trim())) zeile = e;
+    });
+    var p = zeile && zeile.querySelector("p");
+    if (!p) return;
+    var soll = "Breite " + zahl(mg.b) + " cm · Höhe " + zahl(mg.h) + " cm";
+    if ((p.textContent || "").replace(/\s+/g, " ").trim() === soll && bhStand === aktuell + "|" + soll) return;
+    p.innerHTML = "<strong></strong>"; p.firstChild.textContent = soll;
+    bhStand = aktuell + "|" + soll;
+    zeile.classList.add("osva-hoehe");
   }
   function hoeheMarkieren() {
     if (!C.aufbau) return;
@@ -735,6 +765,7 @@
       brotkrumen();
       if (vid && d && !(vid in masse)) masse[vid] = masseAus(d);
       if (vid && vid !== aktuell) { aktuell = vid; zeigen(vid, d); }
+      breiteHoehe(d);
       neuTeile();
     }, 60);
   });
@@ -747,6 +778,7 @@
   var takt = setInterval(function () {
     versuche++;
     namen(); ausfuehrungenKlappen(); abschnitte();
+    breiteHoehe(null);
     neuTeile();
     sterneInKopf([].filter.call(document.querySelectorAll(".osva-ab-kopf"), function (k) { return /bewertung/i.test(k.textContent || ""); })[0]);
     // 20 s lang prüfen, auch wenn die Karten schon stehen: baut Ceres neu auf, werden sie wiederhergestellt
@@ -754,6 +786,7 @@
   }, 400);
   abschnitte();
   if (aktuell && start) masse[aktuell] = masseAus(start);
+  breiteHoehe(start);
   window.__osvaDaten = daten;
   zeigen(aktuell, start);
 })();

@@ -97,6 +97,14 @@
             "defaultValue": "true"
           }
         },
+        "breiteHoeheKategorien": {
+          "type": "text",
+          "required": false,
+          "label": "Kategorien (IDs, Komma), in denen unter dem Namen „Breite … cm · Höhe … cm“ statt „Höhe: … cm“ steht",
+          "options": {
+            "defaultValue": "217,203"
+          }
+        },
         "aufbauAktiv": {
           "type": "checkBox",
           "required": false,

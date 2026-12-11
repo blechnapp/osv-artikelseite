@@ -28,6 +28,7 @@ class ArtikelseiteScript
                 'marke'       => Schalter::text($config, 'textMarke', 'Oft zusammen gekauft'),
                 'maxZ'        => Schalter::zahl($config, 'maxZubehoer', 4),
                 'maxE'        => Schalter::zahl($config, 'maxEmpf', 4),
+                'bhKat'       => Schalter::text($config, 'breiteHoeheKategorien', '217,203'),
             ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT),
         ]);
     }
