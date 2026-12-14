@@ -216,6 +216,56 @@
     })(pane);
   }
 
+  /* ---------- Lieferzusage „Kommt vor Weihnachten an“ (Kay/Lisa 14.12.2026, Variante 3a) ---------- */
+  // Kasten unter der Verfügbarkeit, nur bei „Sofort versandfertig“ (availability-1, -3), bis zum Bestellschluss (Kalendertag im Browser),
+  // nur für die eingestellten Lieferländer. Lieferland aus den Seitendaten (App.initialData.shippingCountryId, Standard 1 = Deutschland;
+  // nach Anmeldung die Lieferadresse); der Ceres-Speicher wird nur gelesen. Wechselt mit der Ausführung (Takt und onVariationChanged).
+  var WX = C.wx || null;
+  var WX_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20 7h-2.2A3 3 0 0 0 13 3.4L12 4.6 11 3.4A3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3h18V8a1 1 0 0 0-1-1zM9 5a1 1 0 0 1 1.7-.7L11.6 5H9zm6 0h-2.6l.9-.7A1 1 0 0 1 15 5zM4 13v7a1 1 0 0 0 1 1h6v-8zm9 8h6a1 1 0 0 0 1-1v-7h-7z"/></svg>';
+  var WX_TAGE = ["Sonntag", "Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag"];
+  function lieferland() {
+    var id = 0;
+    try { id = +(window.App && App.initialData && App.initialData.shippingCountryId) || 0; } catch (x) { }
+    if (!id) { try { var st = window.vueApp && window.vueApp.$store && window.vueApp.$store.state; id = +(st && st.localization && st.localization.shippingCountryId) || 0; } catch (x) { } }
+    return id;
+  }
+  // Tage bis zum Bestellschluss als Kalendertage (0 = heute ist der letzte Tag, negativ = vorbei)
+  function wxTage() {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(WX.bis || "");
+    if (!m) return -1;
+    var h = new Date();
+    return Math.round((Date.UTC(+m[1], +m[2] - 1, +m[3]) - Date.UTC(h.getFullYear(), h.getMonth(), h.getDate())) / 86400000);
+  }
+  function wxDatum() {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(WX.bis || "");
+    if (!m) return "";
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return WX_TAGE[d.getDay()] + ", " + m[3] + "." + m[2] + ".";
+  }
+  function wxAktiv() {
+    if (!WX || !WX.an) return false;
+    var land = lieferland();
+    return wxTage() >= 0 && (!WX.l.length || WX.l.indexOf(land) >= 0);
+  }
+  window.OSVArtikelseiteWeihnachten = { einstellung: WX, lieferland: lieferland, tage: wxTage, aktiv: wxAktiv };
+  function weihnacht() {
+    if (!WX) return;
+    var box = document.querySelector(".single .widget-sticky > .widget-inner");
+    var av = box && box.querySelector(":scope > .widget-availability");
+    var alt = box && box.querySelector(":scope > .osva-wx");
+    var soll = av && av.querySelector(".availability-1, .availability-3") && wxAktiv();
+    if (!soll) { if (alt) alt.parentNode.removeChild(alt); return; }
+    var n = wxTage();
+    var zeile = (n === 0 ? WX.zh : WX.z).split("{tage}").join(n === 1 ? "1 Tag" : n + " Tage").split("{datum}").join(wxDatum());
+    var stand = WX.t + "|" + zeile;
+    if (alt && alt.getAttribute("data-stand") === stand) return;
+    if (!alt) { alt = document.createElement("div"); alt.className = "osva-wx"; av.parentNode.insertBefore(alt, av.nextSibling); }
+    alt.setAttribute("data-stand", stand);
+    alt.innerHTML = WX_SVG + "<span><b></b><small></small></span>";
+    alt.querySelector("b").textContent = WX.t;
+    alt.querySelector("small").textContent = zeile;
+  }
+
   /* ---------- Höhe unter dem Namen, Artikeldaten mit Symbolen (Kay 03.11.) ---------- */
   var SVG = {
     haus: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b08052" stroke-width="2" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/></svg>',
@@ -769,6 +819,7 @@
       if (vid && vid !== aktuell) { aktuell = vid; zeigen(vid, d); }
       breiteHoehe(d);
       neuTeile();
+      weihnacht();
     }, 60);
   });
 
@@ -782,10 +833,12 @@
     namen(); ausfuehrungenKlappen(); abschnitte();
     breiteHoehe(null);
     neuTeile();
+    weihnacht();
     sterneInKopf([].filter.call(document.querySelectorAll(".osva-ab-kopf"), function (k) { return /bewertung/i.test(k.textContent || ""); })[0]);
     // 20 s lang prüfen, auch wenn die Karten schon stehen: baut Ceres neu auf, werden sie wiederhergestellt
     if (versuche >= 50) { clearInterval(takt); if (!document.querySelector(".osva-trust-fest")) document.documentElement.classList.add("osva-trust-frei"); }
   }, 400);
+  if (WX && WX.an) setInterval(weihnacht, 2000);   // auch nach dem 20-s-Takt: Tageswechsel und späte Ceres-Aufbauten
   abschnitte();
   if (aktuell && start) masse[aktuell] = masseAus(start);
   breiteHoehe(start);

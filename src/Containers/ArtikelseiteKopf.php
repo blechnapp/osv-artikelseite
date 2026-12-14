@@ -14,6 +14,7 @@ class ArtikelseiteKopf
             'namen'  => Schalter::an($config, 'namenAktiv'),
             'thumbs' => Schalter::an($config, 'thumbsLinks'),
             'aufbau' => Schalter::an($config, 'aufbauAktiv'),
+            'wx'     => Schalter::wx($config)['an'],
         ]);
     }
 }

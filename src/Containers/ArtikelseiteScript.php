@@ -13,7 +13,8 @@ class ArtikelseiteScript
         $namen = Schalter::an($config, 'namenAktiv');
         $brot = Schalter::an($config, 'brotkrumen');
         $aufbau = Schalter::an($config, 'aufbauAktiv');
-        if (!$cs && !$namen && !$brot && !$aufbau) {
+        $wx = Schalter::wx($config);
+        if (!$cs && !$namen && !$brot && !$aufbau && !$wx['an']) {
             return '';
         }
         return $twig->render('OSVArtikelseite::Containers.ArtikelseiteScript', [
@@ -29,6 +30,7 @@ class ArtikelseiteScript
                 'maxZ'        => Schalter::zahl($config, 'maxZubehoer', 4),
                 'maxE'        => Schalter::zahl($config, 'maxEmpf', 4),
                 'bhKat'       => Schalter::text($config, 'breiteHoeheKategorien', '217,203'),
+                'wx'          => $wx,
             ], JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT),
         ]);
     }

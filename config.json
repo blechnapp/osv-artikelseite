@@ -114,6 +114,59 @@
           }
         }
       }
+    },
+    "Weihnachten": {
+      "label": "Lieferzusage „Kommt vor Weihnachten an“",
+      "formFields": {
+        "wxAktiv": {
+          "type": "checkBox",
+          "required": false,
+          "label": "Kasten „Kommt vor Weihnachten an“ unter der Verfügbarkeit zeigen, nur bei „Sofort versandfertig“ (gleiche Werte wie im Plugin OSV Badges eintragen)",
+          "options": {
+            "defaultValue": "false"
+          }
+        },
+        "wxBis": {
+          "type": "datePicker",
+          "required": false,
+          "label": "Bestellschluss (einschließlich), danach verschwindet der Kasten von selbst",
+          "options": {
+            "defaultValue": ""
+          }
+        },
+        "wxTitel": {
+          "type": "text",
+          "required": false,
+          "label": "Überschrift im Kasten",
+          "options": {
+            "defaultValue": "Kommt vor Weihnachten an"
+          }
+        },
+        "wxZeile": {
+          "type": "text",
+          "required": false,
+          "label": "Zeile darunter, {tage} = „7 Tage“ bzw. „1 Tag“, {datum} = Bestellschluss mit Wochentag (z. B. Montag, 21.12.)",
+          "options": {
+            "defaultValue": "Noch {tage}, Bestellung bis {datum}, Lieferung innerhalb Deutschlands"
+          }
+        },
+        "wxZeileHeute": {
+          "type": "text",
+          "required": false,
+          "label": "Zeile darunter am Tag des Bestellschlusses",
+          "options": {
+            "defaultValue": "Nur noch heute, Bestellung bis {datum}, Lieferung innerhalb Deutschlands"
+          }
+        },
+        "wxLaender": {
+          "type": "text",
+          "required": false,
+          "label": "Lieferland-IDs, für die die Zusage gilt (Komma), leer = alle; 1 = Deutschland",
+          "options": {
+            "defaultValue": "1"
+          }
+        }
+      }
     }
   }
 }

@@ -21,4 +21,9 @@ Gestaltet die Artikelseite (Einzelansicht) des Ceres-Shops. Jeder Teil ist in de
 - Vorschaubilder links (Rechner)
 - Brotkrumen folgen der gewählten Ausführung
 
+- Lieferzusage „Kommt vor Weihnachten an“ (ab 0.4.0)
+
+## Lieferzusage „Kommt vor Weihnachten an“ (ab 0.4.0)
+Konfiguration, Menü „Lieferzusage“: **anzeigen** an/aus, **Bestellschluss** (einschließlich, Kalendertag), **Überschrift**, **Zeile** mit `{tage}` („7 Tage“, „1 Tag“) und `{datum}` (Wochentag und Tag, z. B. „Montag, 21.12.“), **Zeile am letzten Tag**, **Lieferland-IDs** (vorbelegt 1 = Deutschland, leer = alle). Der Kasten steht direkt unter der Verfügbarkeit, nur bei „Sofort versandfertig“ (prüft bei jedem Wechsel der Ausführung), und verschwindet nach dem Bestellschluss von selbst (Kalendertag im Browser, auch bei zwischengespeicherten Seiten). Lieferland aus den Seitendaten des Shops (ohne Anmeldung Deutschland, nach Anmeldung die Lieferadresse); bei anderem Land kein Kasten. Dieselben Werte (Bestellschluss, Länder) im Plugin OSV Badges eintragen, dort steht die Zeile auf den Kacheln. Prüfen im Browser: `OSVArtikelseiteWeihnachten.aktiv()`, `.tage()`, `.lieferland()` in der Konsole.
+
 Kein MutationObserver, kein Vue.component, kein Eingriff in den Ceres-Speicher.
