@@ -49,12 +49,17 @@ class Schalter
         }
         $wert = $config->get('OSVArtikelseite.wxAktiv', 'false');
         $an = !($wert === 'false' || $wert === false || $wert === '0' || $wert === '' || $wert === null);
+        $uhr = trim((string)$config->get('OSVArtikelseite.wxUhr', ''));
+        if (!preg_match('/^\d{1,2}:\d{2}$/', $uhr)) {
+            $uhr = '';
+        }
         return [
             'an' => $an && $bis !== '',
             'bis' => $bis,
+            'uhr' => $uhr,
             't' => self::text($config, 'wxTitel', 'Kommt vor Weihnachten an'),
             'z' => self::text($config, 'wxZeile', 'Noch {tage}, Bestellung bis {datum}, Lieferung innerhalb Deutschlands'),
-            'zh' => self::text($config, 'wxZeileHeute', 'Nur noch heute, Bestellung bis {datum}, Lieferung innerhalb Deutschlands'),
+            'zh' => self::text($config, 'wxZeileHeute', 'Nur noch heute{uhr}, Bestellung bis {datum}, Lieferung innerhalb Deutschlands'),
             'l' => $laender,
         ];
     }

@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.4.1 (14.12.2026)
+- Lieferzusage: neues Feld „Uhrzeit am letzten Tag“ (Kay 14.12.2026: 23.12. bis 8 Uhr). Mit „08:00“ verschwindet der Kasten am Bestellschluss ab 8 Uhr (Uhr des Kunden), vorher steht „Nur noch heute bis 8 Uhr, …“ (Platzhalter {uhr} in der Zeile am letzten Tag, leer wenn keine Uhrzeit gesetzt).
+
 ## 0.4.0 (14.12.2026)
 - Lieferzusage „Kommt vor Weihnachten an“ (Kay/Lisa 12.–14.12.2026, Variante 3a): dunkelblauer Kasten mit goldenem Geschenk direkt unter „Sofort versandfertig“, Überschrift und Zeile „Noch 7 Tage, Bestellung bis Montag, 21.12., Lieferung innerhalb Deutschlands“ (Tage zählen von selbst herunter, am letzten Tag „Nur noch heute“). Nur bei Verfügbarkeit „Sofort versandfertig“ (wechselt mit der Ausführung), nur bis zum Bestellschluss aus der Konfiguration, nur für die eingestellten Lieferländer (vorbelegt 1 = Deutschland; Lieferland aus den Seitendaten, nach Anmeldung die Lieferadresse). Neues Menü „Lieferzusage“: an/aus, Bestellschluss, Überschrift, Zeile, Zeile am letzten Tag, Lieferländer. Dieselben Werte gehören in OSV Badges 0.10.0 (Zeile auf den Kacheln). Vorbelegt aus, bis Kay das Datum setzt.
 

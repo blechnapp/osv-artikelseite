@@ -244,8 +244,13 @@
   }
   function wxAktiv() {
     if (!WX || !WX.an) return false;
-    var land = lieferland();
-    return wxTage() >= 0 && (!WX.l.length || WX.l.indexOf(land) >= 0);
+    var land = lieferland(), n = wxTage();
+    if (n < 0) return false;
+    if (n === 0 && WX.uhr) {   // letzter Tag: nur bis zur eingestellten Uhrzeit (Uhr des Kunden)
+      var m = /^(\d{1,2}):(\d{2})$/.exec(WX.uhr), d = new Date();
+      if (m && d.getHours() * 60 + d.getMinutes() >= (+m[1]) * 60 + (+m[2])) return false;
+    }
+    return !WX.l.length || WX.l.indexOf(land) >= 0;
   }
   window.OSVArtikelseiteWeihnachten = { einstellung: WX, lieferland: lieferland, tage: wxTage, aktiv: wxAktiv };
   function weihnacht() {
@@ -256,7 +261,9 @@
     var soll = av && av.querySelector(".availability-1, .availability-3") && wxAktiv();
     if (!soll) { if (alt) alt.parentNode.removeChild(alt); return; }
     var n = wxTage();
-    var zeile = (n === 0 ? WX.zh : WX.z).split("{tage}").join(n === 1 ? "1 Tag" : n + " Tage").split("{datum}").join(wxDatum());
+    var uhr = "";
+    if (WX.uhr) { var um = /^(\d{1,2}):(\d{2})$/.exec(WX.uhr); if (um) uhr = " bis " + (+um[1]) + (um[2] === "00" ? "" : ":" + um[2]) + " Uhr"; }
+    var zeile = (n === 0 ? WX.zh : WX.z).split("{tage}").join(n === 1 ? "1 Tag" : n + " Tage").split("{datum}").join(wxDatum()).split("{uhr}").join(uhr);
     var stand = WX.t + "|" + zeile;
     if (alt && alt.getAttribute("data-stand") === stand) return;
     if (!alt) { alt = document.createElement("div"); alt.className = "osva-wx"; av.parentNode.insertBefore(alt, av.nextSibling); }

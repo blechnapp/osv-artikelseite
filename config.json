@@ -134,6 +134,14 @@
             "defaultValue": ""
           }
         },
+        "wxUhr": {
+          "type": "text",
+          "required": false,
+          "label": "Uhrzeit am letzten Tag (HH:MM, z. B. 08:00), ab der der Kasten verschwindet; leer = ganzer Tag. Platzhalter {uhr} in der Zeile am letzten Tag = „8 Uhr“",
+          "options": {
+            "defaultValue": ""
+          }
+        },
         "wxTitel": {
           "type": "text",
           "required": false,
@@ -153,9 +161,9 @@
         "wxZeileHeute": {
           "type": "text",
           "required": false,
-          "label": "Zeile darunter am Tag des Bestellschlusses",
+          "label": "Zeile darunter am Tag des Bestellschlusses, {uhr} = Uhrzeit (z. B. 8 Uhr, nur wenn gesetzt)",
           "options": {
-            "defaultValue": "Nur noch heute, Bestellung bis {datum}, Lieferung innerhalb Deutschlands"
+            "defaultValue": "Nur noch heute{uhr}, Bestellung bis {datum}, Lieferung innerhalb Deutschlands"
           }
         },
         "wxLaender": {
