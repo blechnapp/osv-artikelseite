@@ -255,10 +255,12 @@
   window.OSVArtikelseiteWeihnachten = { einstellung: WX, lieferland: lieferland, tage: wxTage, aktiv: wxAktiv };
   function weihnacht() {
     if (!WX) return;
+    var an = wxAktiv();
+    if (document.documentElement.classList.contains("osva-wx-an") !== an) document.documentElement.classList.toggle("osva-wx-an", an);
     var box = document.querySelector(".single .widget-sticky > .widget-inner");
     var av = box && box.querySelector(":scope > .widget-availability");
     var alt = box && box.querySelector(":scope > .osva-wx");
-    var soll = av && av.querySelector(".availability-1, .availability-3") && wxAktiv();
+    var soll = av && av.querySelector(".availability-1, .availability-3") && an;
     if (!soll) { if (alt) alt.parentNode.removeChild(alt); return; }
     var n = wxTage();
     var uhr = "";

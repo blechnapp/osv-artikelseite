@@ -449,15 +449,21 @@ html:not(.osva-trust-frei) body.page-singleitem .widget_container_combi_badge:no
 }
 {% endif %}
 {% if wx %}
-/* Lieferzusage „Kommt vor Weihnachten an“ (0.4.0): dunkelblauer Kasten mit goldenem Geschenk direkt unter der Verfügbarkeit (Skript setzt .osva-wx hinter .widget-availability) */
-.single .widget-sticky > .widget-inner > .osva-wx { order: 13; display: flex; align-items: center; gap: 10px; margin: -6px 0 14px; padding: 8px 12px; border-radius: 6px; background: #0c2a5e; color: #fff; font-size: 14px; line-height: 1.4; }
+/* Lieferzusage „Kommt vor Weihnachten an“ (0.4.0): dunkelblauer Kasten mit goldenem Geschenk direkt unter der Verfügbarkeit (Skript setzt .osva-wx hinter .widget-availability).
+   0.4.2: Platz unter „Sofort versandfertig“ ist von Anfang an reserviert (html.osva-wx-an aus dem Kopf-Skript unten, Verfügbarkeit kommt vom Server), der Kasten hat feste Höhe und rückt in den Platz hinein; sonst schob er den Warenkorb-Button nach unten (CLS 0,03 gemessen). */
+html.osva-wx-an .single .widget-sticky > .widget-inner > .widget-availability:has(.availability-1, .availability-3) { padding-bottom: 66px; }
+.single .widget-sticky > .widget-inner > .osva-wx { order: 13; display: flex; align-items: center; gap: 10px; box-sizing: border-box; height: 72px; margin: -72px 0 14px; padding: 8px 12px; border-radius: 6px; background: #0c2a5e; color: #fff; font-size: 14px; line-height: 1.4; }
 .osva-wx svg { width: 22px; height: 22px; flex: none; color: #d4b062; }
 .osva-wx b { display: block; font-size: 15px; color: #fff; }
 .osva-wx small { display: block; font-size: 12.5px; opacity: .85; }
 @media (max-width: 575.98px) {
-  .single .widget-sticky > .widget-inner > .osva-wx { order: 5 !important; margin: -6px 0 14px !important; }
+  html.osva-wx-an .single .widget-sticky > .widget-inner > .widget-availability:has(.availability-1, .availability-3) { padding-bottom: 70px; }
+  .single .widget-sticky > .widget-inner > .osva-wx { order: 5 !important; height: 76px; margin: -76px 0 14px !important; }
   .osva-wx small { font-size: 13px; }
 }
 {% endif %}
 </style>
+{% if wx %}
+<script>(function(){var w={{ wxJson|raw }},d=new Date();var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(w.bis||"");if(!m)return;var n=Math.round((Date.UTC(+m[1],+m[2]-1,+m[3])-Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()))/86400000);if(n<0)return;if(n===0&&w.uhr){var u=/^(\d{1,2}):(\d{2})$/.exec(w.uhr);if(u&&d.getHours()*60+d.getMinutes()>=(+u[1])*60+(+u[2]))return;}var id=0;try{id=+(window.App&&App.initialData&&App.initialData.shippingCountryId)||0}catch(x){}if(w.l.length&&id&&w.l.indexOf(id)<0)return;document.documentElement.classList.add("osva-wx-an");})();</script>
+{% endif %}
 <script>/* 0.3.19: Freigabe der Zeile unter dem Namen hier im Kopf, unabhängig vom Artikelseiten-Skript (am 11.12.2026 lieferte das Live-Set neues CSS mit altem Skript, die Zeile blieb unsichtbar) */setTimeout(function(){document.documentElement.classList.add("osva-bh");},1500);</script>

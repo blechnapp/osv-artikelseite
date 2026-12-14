@@ -15,6 +15,7 @@ class ArtikelseiteKopf
             'thumbs' => Schalter::an($config, 'thumbsLinks'),
             'aufbau' => Schalter::an($config, 'aufbauAktiv'),
             'wx'     => Schalter::wx($config)['an'],
+            'wxJson' => json_encode(Schalter::wx($config)),
         ]);
     }
 }

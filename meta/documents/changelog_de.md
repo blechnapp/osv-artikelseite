@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.4.2 (14.12.2026)
+- Lieferzusage ohne Seitensprung (Messung 14.12.2026 in Set 83: CLS 0,03 am Handy, Live 0): bei „Sofort versandfertig“ ist der Platz unter der Verfügbarkeit von Anfang an reserviert (html.osva-wx-an aus einem Kopf-Skript, Verfügbarkeit kommt vom Server), der Kasten hat feste Höhe (72 px Rechner, 76 px Handy, die Zeile bricht in der Kaufbox um) und rückt hinein.
+
 ## 0.4.1 (14.12.2026)
 - Lieferzusage: neues Feld „Uhrzeit am letzten Tag“ (Kay 14.12.2026: 23.12. bis 8 Uhr). Mit „08:00“ verschwindet der Kasten am Bestellschluss ab 8 Uhr (Uhr des Kunden), vorher steht „Nur noch heute bis 8 Uhr, …“ (Platzhalter {uhr} in der Zeile am letzten Tag, leer wenn keine Uhrzeit gesetzt).
 
