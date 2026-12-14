@@ -17,7 +17,7 @@ class ArtikelseiteScript
         if (!$cs && !$namen && !$brot && !$aufbau && !$wx['an']) {
             return '';
         }
-        return $twig->render('OSVArtikelseite::Containers.ArtikelseiteScript', [
+        return $twig->render('OSVArtikelseite::Containers.Skript', [
             'einstellungJson' => json_encode([
                 'cs'          => $cs,
                 'namen'       => $namen,

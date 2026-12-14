@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.4.3 (14.12.2026)
+- Vorlagen heißen jetzt Kopf.twig und Skript.twig: Set 83 lieferte nach dem Build von 0.4.2 die Vorlagen weiter aus dem Plenty-Cache (bekannt aus OSV Badges 0.9.4/0.9.7). Keine inhaltliche Änderung.
+
 ## 0.4.2 (14.12.2026)
 - Lieferzusage ohne Seitensprung (Messung 14.12.2026 in Set 83: CLS 0,03 am Handy, Live 0): bei „Sofort versandfertig“ ist der Platz unter der Verfügbarkeit von Anfang an reserviert (html.osva-wx-an aus einem Kopf-Skript, Verfügbarkeit kommt vom Server), der Kasten hat feste Höhe (72 px Rechner, 76 px Handy, die Zeile bricht in der Kaufbox um) und rückt hinein.
 
